@@ -7,9 +7,9 @@ describe('cron helpers', () => {
   it('computes the next run', () => {
     expect(nextRun('*/15 * * * *', 'UTC', from).toISOString()).toBe('2026-09-20T10:15:00.000Z');
   });
-  it('respects timezones (Africa/Casablanca is UTC+1, no DST)', () => {
+  it('respects timezones (Casablanca moved to permanent UTC+0 on 2026-09-20, so no offset here)', () => {
     expect(nextRun('0 12 * * *', 'Africa/Casablanca', from).toISOString()).toBe(
-      '2026-09-20T11:00:00.000Z',
+      '2026-09-20T12:00:00.000Z',
     );
   });
   it('finds the minimum gap, including irregular schedules', () => {
