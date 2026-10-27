@@ -21,7 +21,7 @@
     "cron-parser": "^5.10.1",
     "hono": "^4.13.8",
     "pg": "^8.23.0",
-    "pg-jobq": "file:../pg-jobq",
+    "pg-jobq": "github:YoussefAyach01/pg-jobq",
     "tsx": "^4.23.15",
     "zod": "^4.6.5"
   },
