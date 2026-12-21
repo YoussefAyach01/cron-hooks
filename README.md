@@ -2,7 +2,7 @@
 
 Scheduled webhooks as a service. Customers register a URL + cron expression; cron-hooks calls it on schedule with HMAC-signed requests, retries failures with backoff, and keeps a delivery log.
 
-Built on [`pg-jobq`](../pg-jobq) (Postgres `SKIP LOCKED` queue, dependency via `file:../pg-jobq`). Node 22+, Hono, Zod, PostgreSQL, TypeScript strict. API only (no UI yet).
+Built on [`pg-jobq`](https://github.com/YoussefAyach01/pg-jobq) (Postgres `SKIP LOCKED` queue, installed from GitHub: `github:YoussefAyach01/pg-jobq`). Node 22+, Hono, Zod, PostgreSQL, TypeScript strict. API only (no UI yet).
 
 ## How it works
 
