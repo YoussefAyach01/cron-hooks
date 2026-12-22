@@ -6,7 +6,7 @@ import { QUEUE, type DeliverPayload } from './deliver.js';
 /**
  * One scheduler pass. In a single transaction: lock due hooks (SKIP LOCKED, so several instances
  * can run this safely), enqueue one delivery job each, and move next_run_at forward. Because the
- * enqueue and the reschedule commit together, a crash cannot double-fire or drop a run.
+ * enqueue and the reschedule commit together, a crash cannot queue a run twice or drop it.
  * Missed runs (downtime) fire once, not once per missed slot.
  */
 export async function schedulerTick(pool: Pool, now = new Date(), batch = 200): Promise<number> {

@@ -6,8 +6,8 @@ Built on [`pg-jobq`](https://github.com/YoussefAyach01/pg-jobq) (Postgres `SKIP 
 
 ## How it works
 
-`scheduler` (every 5 s): in ONE transaction, lock due hooks with `FOR UPDATE SKIP LOCKED`, enqueue a `deliver` job per hook, advance `next_run_at`. Safe with several instances; a crash cannot double-fire or drop a run. Missed runs after downtime fire once.
-`worker` (pg-jobq): runs `deliver` jobs, 3 attempts with exponential backoff (30 s, 60 s), one `deliveries` row per attempt (status, error, duration, response snippet).
+`scheduler` (every 5 s): in ONE transaction, lock due hooks with `FOR UPDATE SKIP LOCKED`, enqueue a `deliver` job per hook, advance `next_run_at`. Safe with several instances; a crash cannot queue a run twice or drop it. Delivery itself is at-least-once, so receivers should be idempotent. Missed runs after downtime fire once.
+`worker` (pg-jobq): runs `deliver` jobs, 3 attempts with jittered exponential backoff (a random delay of up to 30 s, then up to 60 s), one `deliveries` row per attempt (status, error, duration, response snippet).
 
 ## Run
 
